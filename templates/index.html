@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Segmentation Predictor</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #74ABE2, #5563DE);
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            width: 420px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #444;
+            margin-bottom: 20px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #5563DE;
+            box-shadow: 0 0 5px rgba(85, 99, 222, 0.5);
+        }
+
+        button {
+            background-color: #5563DE;
+            color: white;
+            padding: 12px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #3b4bc9;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #f4f6ff;
+            border-radius: 10px;
+            font-size: 17px;
+            line-height: 1.5;
+            color: #222;
+            border: 1px solid #d3d7ff;
+        }
+
+        .behavior-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: #3b4bc9;
+            margin-bottom: 5px;
+        }
+
+        .behavior-desc {
+            color: #555;
+            font-size: 16px;
+        }
+
+        footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🛍️ Customer Segmentation Predictor</h2>
+
+        <form method="POST" action="/predict">
+            <input type="number" name="age" placeholder="Enter Age" required>
+            <input type="number" name="income" placeholder="Enter Annual Income (k$)" required>
+            <input type="number" name="spending_score" placeholder="Enter Spending Score (1-100)" required>
+            <button type="submit">Predict Segment</button>
+        </form>
+
+        {% if request.args.get('cluster_number') %}
+        <div class="result">
+            <p>🧠 <strong>Predicted Cluster:</strong> {{ request.args.get('cluster_number') }}</p>
+            <p class="behavior-name">{{ request.args.get('behavior_name') }}</p>
+            <p class="behavior-desc">{{ request.args.get('behavior_description') }}</p>
+        </div>
+        {% endif %}
+
+        <footer>Developed by Saranyadevi using Flask & Machine Learning</footer>
+    </div>
+</body>
+</html>
